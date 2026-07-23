@@ -1,0 +1,35 @@
+manifest_version = 1
+minimum_platform = "1.0"
+runtime          = "v1"
+name             = "My Prebit App"
+version          = "0.1.0"
+developer_org    = "your-org-slug"
+
+permissions  = ["read_products", "write_products", "read_orders"]
+capabilities = []
+
+blocks   = []
+embeds   = []
+webhooks = ["order.created", "product.updated"]
+
+background_jobs = []
+scheduled_jobs  = []
+
+network_origins = []
+
+billing = "external"
+
+[compatibility]
+platform = ">=1.0"
+runtime  = ">=1.0"
+theme    = ">=2.0"
+# Template/SDK/CLI version pins — informational today (the review scanner
+# doesn't enforce these yet), so a template/tool can warn on a mismatch
+# instead of the ecosystem silently drifting apart (template built against
+# SDK 0.3 + CLI 0.1 producing confusing bugs, etc.).
+sdk      = ">=0.1.0"
+cli      = ">=0.1.0"
+
+[performance_budget]
+bundle_kb = 150
+css_kb    = 30
