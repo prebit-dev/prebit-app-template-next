@@ -13,6 +13,24 @@ cp .env.example .env.local
 
 (Or clone this repo directly if you're not using the CLI.)
 
+## Current status (2026-07-24)
+
+⛔ **Blocked on publish — paused here.**
+
+- Real, working — `next build` passes clean, OAuth start/callback routes
+  and the webhook receiver are genuine (not placeholders), version
+  compatibility pins are wired into `prebit.app.toml`.
+- Depends on `"@prebit/sdk": "file:../prebit-sdk"` — `npm install` fails
+  for anyone who clones this without that exact sibling folder present.
+  Fix: publish `@prebit/sdk`, then switch this to `"@prebit/sdk": "^0.1.0"`.
+- Not pushed to any real git remote yet — needed before `create-prebit-app`/
+  `prebit create` can clone it from anywhere but this machine.
+- Never exercised against a live OAuth round-trip (no live Prebit server
+  in this environment).
+
+Full per-repo status table + the ordered path to actually publishing:
+[`../prebit-environment.md`](../prebit-environment.md).
+
 ## What's wired up
 
 - **`app/api/oauth/start/route.ts`** — begins the install flow: generates a
