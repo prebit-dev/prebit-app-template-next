@@ -1,69 +1,22 @@
-# prebit-app-template-next
+# Prebit app starter
 
-The official Next.js starter for Prebit Partner API apps. Comes with a real
-OAuth install flow and a real webhook receiver — not placeholders.
+This Next.js starter includes an OAuth install flow and a webhook receiver for Prebit Partner API apps.
 
-## Get it via `prebit create`
+## Setup
 
-```
-prebit create my-app
-cd my-app && npm install
+```sh
+npx create-prebit-app my-app
+cd my-app
+npm install
 cp .env.example .env.local
 ```
 
-(Or clone this repo directly if you're not using the CLI.)
+In the [Developer Portal](https://admin.prebit.in/developers), register an app and copy its client ID and secret into `PREBIT_CLIENT_ID` and `PREBIT_CLIENT_SECRET` in `.env.local`. Set `PREBIT_BASE_URL` to your Prebit server and set `PREBIT_REDIRECT_URI` to the exact callback URL registered for the app. Configure `PREBIT_WEBHOOK_SECRET` for signature verification. The example app listens on port 3001.
 
-## Current status (2026-07-24)
-
-⛔ **Blocked on publish — paused here.**
-
-- Real, working — `next build` passes clean, OAuth start/callback routes
-  and the webhook receiver are genuine (not placeholders), version
-  compatibility pins are wired into `prebit.app.toml`.
-- Depends on `"@prebit/sdk": "file:../prebit-sdk"` — `npm install` fails
-  for anyone who clones this without that exact sibling folder present.
-  Fix: publish `@prebit/sdk`, then switch this to `"@prebit/sdk": "^0.1.0"`.
-- Not pushed to any real git remote yet — needed before `create-prebit-app`/
-  `prebit create` can clone it from anywhere but this machine.
-- Never exercised against a live OAuth round-trip (no live Prebit server
-  in this environment).
-
-Full per-repo status table + the ordered path to actually publishing:
-[`../prebit-environment.md`](../prebit-environment.md).
-
-## What's wired up
-
-- **`app/api/oauth/start/route.ts`** — begins the install flow: generates a
-  PKCE pair, stashes the verifier in a short-lived cookie, redirects to
-  Prebit's consent screen.
-- **`app/api/oauth/callback/route.ts`** — receives the authorization code,
-  exchanges it for tokens, makes one real `GET /store` call to prove the
-  round-trip worked. **Has a `TODO`**: this template has no database, so it
-  doesn't persist tokens anywhere — that's the one thing only your app can
-  decide (which DB, what schema).
-- **`app/api/webhooks/route.ts`** — verifies the HMAC signature on every
-  inbound delivery before trusting the body. **Has a `TODO`**: uses one
-  `PREBIT_WEBHOOK_SECRET` env var for this demo; a real multi-merchant app
-  looks up each installation's own secret from its database instead.
-- **`lib/prebit.ts`** — a one-line `getPrebitClient(accessToken)` helper.
-- **`prebit.app.toml`** — a minimal manifest, including `[compatibility]`
-  `sdk`/`cli` version pins so this template, `@prebit/sdk`, and `prebit-cli`
-  don't silently drift apart.
-
-## Running it locally
-
-```
-npm run dev            # starts on :3001 (see package.json — pick a port
-                        # that doesn't collide with new-frontend's own :3000)
-prebit dev              # in another terminal, from this same directory —
-                        # opens a tunnel and prints the redirect_uri/
-                        # webhookEndpointUrl to register
+```sh
+npm run dev
 ```
 
-Register the printed tunnel URLs on your `PartnerApp` in the Developer
-Portal, then visit `/` and click "Install this app on a store."
+For an externally reachable callback and webhook URL, run `prebit dev` in another terminal and register the displayed URLs in the Developer Portal. Visit the app's home page to start installation.
 
-## Full walkthrough
-
-See [`prebit-docs`](../prebit-docs)'s Getting Started and OAuth tutorial —
-this template is what that walkthrough is written against.
+The callback demonstrates token exchange and a store request; it does not persist tokens. A production app must store installation tokens securely and look up the correct webhook secret for each installation. See the [SDK documentation](https://docs.prebit.in/docs/sdk) for API details.
