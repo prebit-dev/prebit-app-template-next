@@ -1,17 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyPrebitWebhookSignature } from "@prebit/sdk";
+import { PREBIT_CLIENT_SECRET } from "@/lib/prebit";
 
-// POST /api/webhooks — register this URL (via a tunnel while developing,
-// see `prebit dev`) as your installation's webhookEndpointUrl. Verifies the
-// HMAC signature Prebit sends on every delivery before trusting the body.
-//
-// TODO (real app): PREBIT_WEBHOOK_SECRET here is a single env var for this
-// template's demo purposes. In a real multi-merchant app, EVERY
-// installation gets its OWN webhook secret — look it up from your own
-// database by the installation the delivery is for (Prebit doesn't put an
-// installation id in a header today; correlate via whatever your OAuth
-// callback persisted, e.g. by storeId in the payload once you've decoded
-// it, or by which of your registered endpoints received the call).
+// POST /api/webhooks — put this address in `webhook_url` in prebit.app.toml
+// (a tunnel's address while developing, see `prebit dev`). Every store that
+// installs your app sends its events here, signed with your app's client
+// secret, so one route serves them all. `event.storeId` says which store.
 export async function POST(req: NextRequest) {
   const rawBody = await req.text();
   const timestamp = req.headers.get("x-prebit-timestamp");
@@ -19,13 +13,11 @@ export async function POST(req: NextRequest) {
   const deliveryId = req.headers.get("x-prebit-delivery-id");
   const eventId = req.headers.get("x-prebit-event-id");
 
-  const webhookSecret = process.env.PREBIT_WEBHOOK_SECRET ?? "";
-
-  if (!timestamp || !signature || !webhookSecret) {
-    return NextResponse.json({ error: "Missing signature headers or PREBIT_WEBHOOK_SECRET" }, { status: 400 });
+  if (!timestamp || !signature || !PREBIT_CLIENT_SECRET) {
+    return NextResponse.json({ error: "Missing signature headers or PREBIT_CLIENT_SECRET" }, { status: 400 });
   }
 
-  const valid = verifyPrebitWebhookSignature({ webhookSecret, timestamp, rawBody, signatureHex: signature });
+  const valid = verifyPrebitWebhookSignature({ webhookSecret: PREBIT_CLIENT_SECRET, timestamp, rawBody, signatureHex: signature });
   if (!valid) {
     return NextResponse.json({ error: "Invalid or stale signature" }, { status: 401 });
   }

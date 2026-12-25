@@ -11,6 +11,8 @@ capabilities = []
 blocks   = []
 embeds   = []
 webhooks = ["order.created", "product.updated"]
+# Where every store's events are sent. Must be your own public https address.
+webhook_url = "https://your-app.example.com/api/webhooks"
 
 background_jobs = []
 scheduled_jobs  = []

@@ -11,7 +11,7 @@ npm install
 cp .env.example .env.local
 ```
 
-In the [Developer Portal](https://admin.prebit.in/developers), register an app and copy its client ID and secret into `PREBIT_CLIENT_ID` and `PREBIT_CLIENT_SECRET` in `.env.local`. Set `PREBIT_BASE_URL` to your Prebit server and set `PREBIT_REDIRECT_URI` to the exact callback URL registered for the app. Configure `PREBIT_WEBHOOK_SECRET` for signature verification. The example app listens on port 3001.
+In the [Developer Portal](https://admin.prebit.in/developers), register an app and copy its client ID and secret into `PREBIT_CLIENT_ID` and `PREBIT_CLIENT_SECRET` in `.env.local`. Set `PREBIT_BASE_URL` to your Prebit server and set `PREBIT_REDIRECT_URI` to the exact callback URL registered for the app. Webhooks go to the `webhook_url` in `prebit.app.toml` and are checked with the same client secret. The example app listens on port 3001.
 
 ```sh
 npm run dev
@@ -19,4 +19,4 @@ npm run dev
 
 For an externally reachable callback and webhook URL, run `prebit dev` in another terminal and register the displayed URLs in the Developer Portal. Visit the app's home page to start installation.
 
-The callback demonstrates token exchange and a store request; it does not persist tokens. A production app must store installation tokens securely and look up the correct webhook secret for each installation. See the [SDK documentation](https://docs.prebit.in/docs/sdk) for API details.
+The callback demonstrates token exchange and a store request; it does not persist tokens. A production app must store installation tokens securely. See the [SDK documentation](https://docs.prebit.in/docs/sdk) for API details.
