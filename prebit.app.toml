@@ -27,7 +27,7 @@ theme    = ">=2.0"
 # doesn't enforce these yet), so a template/tool can warn on a mismatch
 # instead of the ecosystem silently drifting apart (template built against
 # SDK 0.3 + CLI 0.1 producing confusing bugs, etc.).
-sdk      = ">=0.1.0"
+sdk      = ">=0.2.0"
 cli      = ">=0.1.0"
 
 [performance_budget]

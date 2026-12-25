@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Changed
+
+- `@prebit/sdk` 0.2.0. Version 0.1.0 called addresses that don't exist, so
+  every request to a store failed. In an app made before this, run
+  `npm install @prebit/sdk@latest`.
+
 ## [0.1.0] — 2026-07-23
 
 ### Added
